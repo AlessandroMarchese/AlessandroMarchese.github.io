@@ -1,34 +1,36 @@
 <svg viewBox="0 0 340 214" role="img" aria-labelledby="clexnet-t clexnet-d" xmlns="http://www.w3.org/2000/svg">
-  <title id="clexnet-t">Refusal reasons indicate a direction towards acceptance</title>
-  <desc id="clexnet-d">Organ offers plotted by donor age and cold ischemic time. For two refused offers, the refusal reason gives the direction of change that would lead to acceptance, but not the distance.</desc>
-  <path class="soft" d="M28 180V84C92 84 150 112 168 180Z"/>
-  <path class="axis" d="M28 24V180H328"/>
-  <path class="bound" d="M28 84C92 84 150 112 168 180"/>
-  <text x="36" y="172">Accepted</text>
-  <text x="328" y="200" text-anchor="end">Donor age</text>
-  <text transform="translate(16 180) rotate(-90)">Cold ischemic time</text>
-  <circle class="pos" cx="48" cy="108" r="4"/>
-  <circle class="pos" cx="66" cy="128" r="4"/>
-  <circle class="pos" cx="98" cy="122" r="4"/>
-  <circle class="pos" cx="52" cy="148" r="4"/>
-  <circle class="pos" cx="100" cy="160" r="4"/>
-  <circle class="pos" cx="136" cy="168" r="4"/>
-  <circle class="neg" cx="150" cy="72" r="4"/>
-  <circle class="neg" cx="196" cy="84" r="4"/>
-  <circle class="neg" cx="232" cy="50" r="4"/>
-  <circle class="neg" cx="214" cy="112" r="4"/>
-  <circle class="neg" cx="300" cy="96" r="4"/>
-  <circle class="neg" cx="304" cy="44" r="4"/>
-  <circle class="neg" cx="312" cy="166" r="4"/>
-  <circle class="neg" cx="264" cy="92" r="4"/>
-  <path class="move draw s1" pathLength="1" d="M255 150H206"/>
-  <g class="go s1" style="--dx:49px"><path class="move" d="M212.3 153L206 150L212.3 147"/></g>
-  <path class="move fade show s2" d="M200 150H124"/>
-  <circle class="from" cx="260" cy="150" r="4"/>
-  <text x="182" y="140" class="key show s1">Refused: donor age</text>
-  <path class="move draw s3" pathLength="1" d="M84 41V66"/>
-  <g class="go s3" style="--dy:-25px"><path class="move" d="M87 59.7L84 66L81 59.7"/></g>
-  <path class="move fade show s4" d="M84 72V112"/>
-  <circle class="from" cx="84" cy="36" r="4"/>
-  <text x="94" y="40" class="key show s3">Refused: ischemic time</text>
+  <title id="clexnet-t">ClexNet: refusal reasons constrain the learned representation</title>
+  <desc id="clexnet-d">Patient and organ features feed a shared representation that predicts whether an offer is accepted. Each refusal reason, such as organ quality, patient condition or logistics and timing, constrains the related part of the representation.</desc>
+  <path class="wire" d="M84 74L178 48M84 74L178 79M84 74L178 110M84 74L178 141M84 74L178 172M84 146L178 48M84 146L178 79M84 146L178 110M84 146L178 141M84 146L178 172M194 48L262 110M194 79L262 110M194 110L262 110M194 141L262 110M194 172L262 110"/>
+  <rect class="box" x="12" y="61" width="72" height="26" rx="5"/><text class="label" x="48" y="78" text-anchor="middle">Patient</text>
+  <rect class="box" x="12" y="133" width="72" height="26" rx="5"/><text class="label" x="48" y="150" text-anchor="middle">Organ</text>
+  <circle class="neg" cx="186" cy="48" r="8"/>
+  <circle class="neg" cx="186" cy="79" r="8"/>
+  <circle class="neg" cx="186" cy="110" r="8"/>
+  <circle class="neg" cx="186" cy="141" r="8"/>
+  <circle class="neg" cx="186" cy="172" r="8"/>
+  <text x="186" y="204" text-anchor="middle">Representation φ(x)</text>
+  <text x="12" y="16">Refusal reason:</text>
+  <g class="turn t1">
+    <text x="100" y="16" class="key">organ quality</text>
+    <path class="move" d="M84 146L178 141M84 146L178 172M194 141L262 110M194 172L262 110"/>
+    <circle class="hit dot" cx="84" cy="146" r="3" style="--dx:94px;--dy:-5px"/><circle class="hit dot" cx="84" cy="146" r="3" style="--dx:94px;--dy:26px"/><circle class="hit dot" cx="194" cy="141" r="3" style="--dx:68px;--dy:-31px"/><circle class="hit dot" cx="194" cy="172" r="3" style="--dx:68px;--dy:-62px"/>
+    <rect class="box on" x="12" y="133" width="72" height="26" rx="5"/><text class="label on" x="48" y="150" text-anchor="middle">Organ</text>
+    <circle class="hit" cx="186" cy="141" r="8"/><circle class="hit" cx="186" cy="172" r="8"/>
+  </g>
+  <g class="turn t2">
+    <text x="100" y="16" class="key">patient condition</text>
+    <path class="move" d="M84 74L178 48M84 74L178 79M194 48L262 110M194 79L262 110"/>
+    <circle class="hit dot" cx="84" cy="74" r="3" style="--dx:94px;--dy:-26px"/><circle class="hit dot" cx="84" cy="74" r="3" style="--dx:94px;--dy:5px"/><circle class="hit dot" cx="194" cy="48" r="3" style="--dx:68px;--dy:62px"/><circle class="hit dot" cx="194" cy="79" r="3" style="--dx:68px;--dy:31px"/>
+    <rect class="box on" x="12" y="61" width="72" height="26" rx="5"/><text class="label on" x="48" y="78" text-anchor="middle">Patient</text>
+    <circle class="hit" cx="186" cy="48" r="8"/><circle class="hit" cx="186" cy="79" r="8"/>
+  </g>
+  <g class="turn t3">
+    <text x="100" y="16" class="key">logistics and timing</text>
+    <path class="move" d="M84 74L178 110M84 74L178 141M84 146L178 110M84 146L178 141M194 110L262 110M194 141L262 110"/>
+    <circle class="hit dot" cx="84" cy="74" r="3" style="--dx:94px;--dy:36px"/><circle class="hit dot" cx="84" cy="74" r="3" style="--dx:94px;--dy:67px"/><circle class="hit dot" cx="84" cy="146" r="3" style="--dx:94px;--dy:-36px"/><circle class="hit dot" cx="84" cy="146" r="3" style="--dx:94px;--dy:-5px"/><circle class="hit dot" cx="194" cy="110" r="3" style="--dx:68px;--dy:0px"/><circle class="hit dot" cx="194" cy="141" r="3" style="--dx:68px;--dy:-31px"/>
+    <rect class="box on" x="12" y="61" width="72" height="26" rx="5"/><text class="label on" x="48" y="78" text-anchor="middle">Patient</text><rect class="box on" x="12" y="133" width="72" height="26" rx="5"/><text class="label on" x="48" y="150" text-anchor="middle">Organ</text>
+    <circle class="hit" cx="186" cy="110" r="8"/><circle class="hit" cx="186" cy="141" r="8"/>
+  </g>
+  <rect class="box" x="262" y="97" width="70" height="26" rx="5"/><text class="label" x="297" y="114" text-anchor="middle">Accept?</text>
 </svg>

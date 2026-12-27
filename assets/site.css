@@ -56,7 +56,12 @@ svg .pos { fill: var(--mark); }
 svg .hit { fill: var(--accent); }
 svg .from { fill: var(--bg); stroke: var(--accent); stroke-width: 1.75; }
 svg .move { stroke: var(--accent); stroke-width: 1.75; fill: none; }
-svg .fade { stroke-dasharray: 2 4; }
+svg .wire { stroke: var(--line); fill: none; }
+svg .box { fill: var(--bg); stroke: var(--mark); }
+svg .box.on { fill: var(--soft); stroke: var(--accent); stroke-width: 1.75; }
+svg .label.on { fill: var(--ink); }
+svg .turn:not(.t1) { opacity: 0; }
+svg .dot { display: none; }
 
 @media (max-width: 760px) {
   body { padding: 40px 20px 56px; }
@@ -75,6 +80,9 @@ svg .fade { stroke-dasharray: 2 4; }
   svg .s2 { animation-name: show-2; }
   svg .s3 { animation-name: show-3; }
   svg .s4 { animation-name: show-4; }
+  svg .turn { animation: turn 9s ease-in-out infinite; }
+  svg .t2 { animation-delay: 3s; }
+  svg .t3 { animation-delay: 6s; }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
   svg .draw, svg .run-a, svg .run-b { stroke-dasharray: 1; }
@@ -86,6 +94,7 @@ svg .fade { stroke-dasharray: 2 4; }
   svg .go.s3 { animation-name: go-3; }
   svg .run-a { animation: run-a 9s linear infinite; }
   svg .run-b { animation: run-b 9s linear infinite; }
+  svg .dot { display: inline; animation: flow 1.2s linear infinite; }
 }
 @keyframes draw-1 { 0%, 8% { stroke-dashoffset: 1; opacity: 1; } 18%, 92% { stroke-dashoffset: 0; opacity: 1; } 96% { stroke-dashoffset: 0; opacity: 0; } 96.01%, 100% { stroke-dashoffset: 1; opacity: 0; } }
 @keyframes go-1 { 0%, 8% { transform: translate(var(--dx, 0px), var(--dy, 0px)); opacity: 0; } 9% { opacity: 1; } 18%, 92% { transform: none; opacity: 1; } 96% { transform: none; opacity: 0; } 96.01%, 100% { transform: translate(var(--dx, 0px), var(--dy, 0px)); opacity: 0; } }
@@ -99,3 +108,5 @@ svg .fade { stroke-dasharray: 2 4; }
 @keyframes show-4 { 0%, 53% { opacity: 0; } 57%, 92% { opacity: 1; } 96%, 100% { opacity: 0; } }
 @keyframes run-a { 0%, 2.86% { stroke-dashoffset: 1; opacity: 1; } 53.0%, 92% { stroke-dashoffset: 0; opacity: 1; } 96% { stroke-dashoffset: 0; opacity: 0; } 96.01%, 100% { stroke-dashoffset: 1; opacity: 0; } }
 @keyframes run-b { 0%, 2.86% { stroke-dashoffset: 1; opacity: 1; } 23.0%, 92% { stroke-dashoffset: 0; opacity: 1; } 96% { stroke-dashoffset: 0; opacity: 0; } 96.01%, 100% { stroke-dashoffset: 1; opacity: 0; } }
+@keyframes turn { 0% { opacity: 0; } 4%, 29% { opacity: 1; } 33%, 100% { opacity: 0; } }
+@keyframes flow { to { transform: translate(var(--dx), var(--dy)); } }
