@@ -1,0 +1,32 @@
+<svg viewBox="0 0 340 214" role="img" aria-labelledby="clexnet-t clexnet-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="clexnet-t">Refusal reasons indicate a direction towards acceptance</title>
+  <desc id="clexnet-d">Organ offers plotted by donor age and cold ischemic time. For two refused offers, the refusal reason gives the direction of change that would lead to acceptance, but not the distance.</desc>
+  <path class="soft" d="M28 180V84C92 84 150 112 168 180Z"/>
+  <path class="axis" d="M28 24V180H328"/>
+  <path class="bound" d="M28 84C92 84 150 112 168 180"/>
+  <text x="36" y="172">Accepted</text>
+  <text x="328" y="200" text-anchor="end">Donor age</text>
+  <text transform="translate(16 180) rotate(-90)">Cold ischemic time</text>
+  <circle class="pos" cx="48" cy="108" r="4"/>
+  <circle class="pos" cx="66" cy="128" r="4"/>
+  <circle class="pos" cx="98" cy="122" r="4"/>
+  <circle class="pos" cx="52" cy="148" r="4"/>
+  <circle class="pos" cx="100" cy="160" r="4"/>
+  <circle class="pos" cx="136" cy="168" r="4"/>
+  <circle class="neg" cx="150" cy="72" r="4"/>
+  <circle class="neg" cx="196" cy="84" r="4"/>
+  <circle class="neg" cx="232" cy="50" r="4"/>
+  <circle class="neg" cx="214" cy="112" r="4"/>
+  <circle class="neg" cx="300" cy="96" r="4"/>
+  <circle class="neg" cx="304" cy="44" r="4"/>
+  <circle class="neg" cx="312" cy="166" r="4"/>
+  <circle class="neg" cx="264" cy="92" r="4"/>
+  <path class="move" d="M255 150L206 150M212.3 153.0L206 150L212.3 147.0"/>
+  <path class="move fade" d="M200 150H124"/>
+  <circle class="from" cx="260" cy="150" r="4"/>
+  <text x="182" y="140" class="key">Refused: donor age</text>
+  <path class="move" d="M84 41L84 66M87.0 59.7L84 66L81.0 59.7"/>
+  <path class="move fade" d="M84 72V112"/>
+  <circle class="from" cx="84" cy="36" r="4"/>
+  <text x="94" y="40" class="key">Refused: ischemic time</text>
+</svg>

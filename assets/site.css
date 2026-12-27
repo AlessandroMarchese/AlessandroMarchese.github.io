@@ -1,0 +1,67 @@
+:root {
+  --bg: #ffffff; --ink: #1b2430; --muted: #566170; --line: #d9dee5;
+  --accent: #1d4f91; --soft: #eaf0f8; --mark: #9aa5b3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12161c; --ink: #e6eaf0; --muted: #a3adba; --line: #313a46;
+    --accent: #8db8f0; --soft: #1d2939; --mark: #6f7b8a;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto; max-width: 920px; padding: 64px 24px 72px;
+  background: var(--bg); color: var(--ink);
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+h1, h2, h3 { line-height: 1.25; margin: 0; font-weight: 600; text-wrap: balance; }
+h1 { font-size: 36px; letter-spacing: -0.01em; }
+h2 { font-size: 22px; padding-bottom: 8px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+h3 { font-size: 18px; }
+p { margin: 0 0 12px; }
+section { margin-top: 48px; }
+section > p { max-width: 70ch; }
+a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.role { margin: 8px 0 16px; font-size: 18px; color: var(--muted); }
+nav, .links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+
+.paper { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 32px; align-items: start; padding: 28px 0; border-bottom: 1px solid var(--line); }
+h2 + .paper { padding-top: 8px; }
+.venue { margin: 0 0 4px; font-size: 14px; font-weight: 600; color: var(--accent); }
+.authors { margin: 6px 0 10px; font-size: 15px; color: var(--muted); }
+.authors strong { color: var(--ink); font-weight: 600; }
+.links { margin: 0; font-size: 15px; }
+.sub { margin: 28px 0 10px; }
+ul { margin: 0; padding-left: 20px; }
+li { margin-bottom: 8px; }
+
+dl { margin: 0; }
+dl div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; margin-bottom: 8px; }
+dt { color: var(--muted); }
+dd { margin: 0; }
+
+figure { margin: 0; }
+figure svg { display: block; width: 100%; height: auto; }
+svg text { font-family: inherit; font-size: 12px; fill: var(--muted); }
+svg .key { fill: var(--accent); font-weight: 600; }
+svg .axis { stroke: var(--mark); fill: none; }
+svg .soft { fill: var(--soft); }
+svg .bound { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+svg .neg { fill: var(--bg); stroke: var(--mark); stroke-width: 1.5; }
+svg .pos { fill: var(--mark); }
+svg .hit { fill: var(--accent); }
+svg .from { fill: var(--bg); stroke: var(--accent); stroke-width: 1.75; }
+svg .move { stroke: var(--accent); stroke-width: 1.75; fill: none; }
+svg .fade { stroke-dasharray: 2 4; }
+
+@media (max-width: 760px) {
+  body { padding: 40px 20px 56px; }
+  h1 { font-size: 30px; }
+  .paper { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  figure { max-width: 420px; }
+  nav a, .links a { padding: 6px 0; }
+}
+@media print { body { padding: 0; } .paper { break-inside: avoid; } }

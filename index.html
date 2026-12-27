@@ -1,0 +1,78 @@
+---
+layout: default
+---
+<header>
+  <h1>Alessandro Marchese</h1>
+  <p class="role">PhD student in causal machine learning<br>Vrije Universiteit Brussel and Hasselt University, Belgium</p>
+  <nav aria-label="Profiles">
+    <a href="mailto:alessandro.marchese@vub.be">Email</a>
+    <a href="https://scholar.google.com/citations?user=jBQo8-wAAAAJ">Google Scholar</a>
+    <a href="https://github.com/AlessandroMarchese">GitHub</a>
+    <a href="https://www.linkedin.com/in/alessandro--marchese/">LinkedIn</a>
+  </nav>
+</header>
+
+<main>
+  <section aria-labelledby="research">
+    <h2 id="research">Research</h2>
+    <p>I am a joint PhD student at Vrije Universiteit Brussel (VUB) and Hasselt University (UHasselt). I work on causal machine learning, in particular on estimating treatment effects when observational data covers only part of what we need to know.</p>
+    <p>Decisions often come with a record of what would have changed them, such as the reason a donor organ was refused. My recent work uses this information as additional causal supervision. My main application is organ allocation.</p>
+  </section>
+
+  <section aria-labelledby="publications">
+    <h2 id="publications">Publications</h2>
+
+    <article class="paper">
+      <figure>{% include figures/recourse.svg %}</figure>
+      <div>
+        <p class="venue">NeurIPS 2026</p>
+        <h3>Estimating Continuous Treatment Effects with Recourse Data</h3>
+        <p class="authors"><strong>Alessandro Marchese</strong>, Jeroen Berrevoets, Niels Martin, Sam Verboven</p>
+        <p>Recourse data records what would have had to change for a different outcome. We show that it identifies dose–response curves even at doses that were never observed, and use it as an additional loss for neural dose–response estimators.</p>
+        <p class="links"><a href="https://openreview.net/forum?id=sipan8Hqx1">Paper</a> <a href="https://github.com/AlessandroMarchese/Recourse-CADR">Code</a> <a href="https://neurips.cc/virtual/2026/loc/sydney/poster/149123">NeurIPS page</a></p>
+      </div>
+    </article>
+
+    <article class="paper">
+      <figure>{% include figures/clexnet.svg %}</figure>
+      <div>
+        <p class="venue">NeurIPS 2025</p>
+        <h3>Causal Explanation-Guided Learning for Organ Allocation</h3>
+        <p class="authors"><strong>Alessandro Marchese</strong>, Jeroen Berrevoets, Sam Verboven</p>
+        <p>When a donor organ is refused, the recorded reason indicates which change could have led to acceptance, but not how large it would need to be. ClexNet learns from these directions and corrects for bias from the existing allocation policy.</p>
+        <p class="links"><a href="https://papers.nips.cc/paper_files/paper/2025/hash/fde7a53da2d95f459331e308e684c9a9-Abstract-Conference.html">Paper</a> <a href="https://github.com/AlessandroMarchese/ClexNet">Code</a> <a href="https://openreview.net/forum?id=b8XmjZmsN0">OpenReview</a></p>
+      </div>
+    </article>
+
+    <article class="paper">
+      <figure>{% include figures/dynamite.svg %}</figure>
+      <div>
+        <p class="venue">ML4H 2024</p>
+        <h3>DynamITE: Optimal Time-Sensitive Organ Offers Using ITE</h3>
+        <p class="authors"><strong>Alessandro Marchese</strong>, Hans de Ferrante, Jeroen Berrevoets, Sam Verboven</p>
+        <p>Each refused offer adds cold ischemic time and lowers the benefit of the organ. DynamITE ranks patients by expected benefit while accounting for how likely, and how quickly, each offer is to be accepted.</p>
+        <p class="links"><a href="https://proceedings.mlr.press/v259/marchese25a.html">Paper</a> <a href="https://github.com/AlessandroMarchese/DynamITE">Code</a></p>
+      </div>
+    </article>
+
+    <h3 class="sub">Workshop papers and abstracts</h3>
+    <ul>
+      <li>A. Glado, L. Hirsch, <strong>A. Marchese</strong>, S. Verboven. An Empirical Exploration of Explanation-Guided Learning for Causal Effect Estimation. ORBEL 40, 2026.</li>
+      <li><strong>A. Marchese</strong>, H. de Ferrante, J. Berrevoets, S. Verboven. <a href="https://researchportal.vub.be/en/publications/improving-causal-transplant-outcomes-through-dynamic-organ-offer--2/">Improving Causal Transplant Outcomes through Dynamic Organ Offer Estimation</a>. Causal Representation Learning Workshop, NeurIPS 2024.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="background">
+    <h2 id="background">Background</h2>
+    <dl>
+      <div><dt>Current</dt><dd>Joint PhD student, Vrije Universiteit Brussel and Hasselt University</dd></div>
+      <div><dt>Previously</dt><dd>Visiting researcher, King's College London</dd></div>
+      <div><dt>Education</dt><dd>Engineering, KU Leuven</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="contact">
+    <h2 id="contact">Contact</h2>
+    <p>I am open to research collaborations and questions about my work. You can reach me on <a href="https://www.linkedin.com/in/alessandro--marchese/">LinkedIn</a>.</p>
+  </section>
+</main>

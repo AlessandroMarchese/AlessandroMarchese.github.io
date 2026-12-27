@@ -1,0 +1,12 @@
+title: Alessandro Marchese
+tagline: PhD Student in Causal Machine Learning, VUB and UHasselt
+description: >-
+  Alessandro Marchese is a joint PhD student at Vrije Universiteit Brussel (VUB)
+  and Hasselt University, Belgium, working on causal machine learning and
+  treatment effect estimation, with applications in organ allocation.
+url: https://alessandromarchese.github.io
+baseurl: ""
+lang: en
+
+exclude:
+  - README.md
