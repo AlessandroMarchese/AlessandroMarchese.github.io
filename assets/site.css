@@ -21,6 +21,7 @@ h3 { font-size: 18px; }
 p { margin: 0 0 12px; }
 section { margin-top: 48px; }
 section > p { max-width: 70ch; }
+section > p.wide { max-width: none; }
 a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -62,6 +63,39 @@ svg .fade { stroke-dasharray: 2 4; }
   h1 { font-size: 30px; }
   .paper { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   figure { max-width: 420px; }
+  dl div { grid-template-columns: 88px minmax(0, 1fr); gap: 12px; }
   nav a, .links a { padding: 6px 0; }
 }
 @media print { body { padding: 0; } .paper { break-inside: avoid; } }
+
+/* Figures build up in steps, hold, then repeat. With reduced motion the steps fade in without moving. */
+@media screen {
+  svg :is(.draw, .go, .show) { animation: 9s ease-in-out infinite; }
+  svg .s1 { animation-name: show-1; }
+  svg .s2 { animation-name: show-2; }
+  svg .s3 { animation-name: show-3; }
+  svg .s4 { animation-name: show-4; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  svg .draw, svg .run-a, svg .run-b { stroke-dasharray: 1; }
+  svg .draw.s1 { animation-name: draw-1; }
+  svg .go.s1 { animation-name: go-1; }
+  svg .draw.s2 { animation-name: draw-2; }
+  svg .go.s2 { animation-name: go-2; }
+  svg .draw.s3 { animation-name: draw-3; }
+  svg .go.s3 { animation-name: go-3; }
+  svg .run-a { animation: run-a 9s linear infinite; }
+  svg .run-b { animation: run-b 9s linear infinite; }
+}
+@keyframes draw-1 { 0%, 8% { stroke-dashoffset: 1; opacity: 1; } 18%, 92% { stroke-dashoffset: 0; opacity: 1; } 96% { stroke-dashoffset: 0; opacity: 0; } 96.01%, 100% { stroke-dashoffset: 1; opacity: 0; } }
+@keyframes go-1 { 0%, 8% { transform: translate(var(--dx, 0px), var(--dy, 0px)); opacity: 0; } 9% { opacity: 1; } 18%, 92% { transform: none; opacity: 1; } 96% { transform: none; opacity: 0; } 96.01%, 100% { transform: translate(var(--dx, 0px), var(--dy, 0px)); opacity: 0; } }
+@keyframes show-1 { 0%, 8% { opacity: 0; } 12%, 92% { opacity: 1; } 96%, 100% { opacity: 0; } }
+@keyframes draw-2 { 0%, 23% { stroke-dashoffset: 1; opacity: 1; } 33%, 92% { stroke-dashoffset: 0; opacity: 1; } 96% { stroke-dashoffset: 0; opacity: 0; } 96.01%, 100% { stroke-dashoffset: 1; opacity: 0; } }
+@keyframes go-2 { 0%, 23% { transform: translate(var(--dx, 0px), var(--dy, 0px)); opacity: 0; } 24% { opacity: 1; } 33%, 92% { transform: none; opacity: 1; } 96% { transform: none; opacity: 0; } 96.01%, 100% { transform: translate(var(--dx, 0px), var(--dy, 0px)); opacity: 0; } }
+@keyframes show-2 { 0%, 23% { opacity: 0; } 27%, 92% { opacity: 1; } 96%, 100% { opacity: 0; } }
+@keyframes draw-3 { 0%, 38% { stroke-dashoffset: 1; opacity: 1; } 48%, 92% { stroke-dashoffset: 0; opacity: 1; } 96% { stroke-dashoffset: 0; opacity: 0; } 96.01%, 100% { stroke-dashoffset: 1; opacity: 0; } }
+@keyframes go-3 { 0%, 38% { transform: translate(var(--dx, 0px), var(--dy, 0px)); opacity: 0; } 39% { opacity: 1; } 48%, 92% { transform: none; opacity: 1; } 96% { transform: none; opacity: 0; } 96.01%, 100% { transform: translate(var(--dx, 0px), var(--dy, 0px)); opacity: 0; } }
+@keyframes show-3 { 0%, 38% { opacity: 0; } 42%, 92% { opacity: 1; } 96%, 100% { opacity: 0; } }
+@keyframes show-4 { 0%, 53% { opacity: 0; } 57%, 92% { opacity: 1; } 96%, 100% { opacity: 0; } }
+@keyframes run-a { 0%, 2.86% { stroke-dashoffset: 1; opacity: 1; } 53.0%, 92% { stroke-dashoffset: 0; opacity: 1; } 96% { stroke-dashoffset: 0; opacity: 0; } 96.01%, 100% { stroke-dashoffset: 1; opacity: 0; } }
+@keyframes run-b { 0%, 2.86% { stroke-dashoffset: 1; opacity: 1; } 23.0%, 92% { stroke-dashoffset: 0; opacity: 1; } 96% { stroke-dashoffset: 0; opacity: 0; } 96.01%, 100% { stroke-dashoffset: 1; opacity: 0; } }

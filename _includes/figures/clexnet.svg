@@ -21,12 +21,14 @@
   <circle class="neg" cx="304" cy="44" r="4"/>
   <circle class="neg" cx="312" cy="166" r="4"/>
   <circle class="neg" cx="264" cy="92" r="4"/>
-  <path class="move" d="M255 150L206 150M212.3 153.0L206 150L212.3 147.0"/>
-  <path class="move fade" d="M200 150H124"/>
+  <path class="move draw s1" pathLength="1" d="M255 150H206"/>
+  <g class="go s1" style="--dx:49px"><path class="move" d="M212.3 153L206 150L212.3 147"/></g>
+  <path class="move fade show s2" d="M200 150H124"/>
   <circle class="from" cx="260" cy="150" r="4"/>
-  <text x="182" y="140" class="key">Refused: donor age</text>
-  <path class="move" d="M84 41L84 66M87.0 59.7L84 66L81.0 59.7"/>
-  <path class="move fade" d="M84 72V112"/>
+  <text x="182" y="140" class="key show s1">Refused: donor age</text>
+  <path class="move draw s3" pathLength="1" d="M84 41V66"/>
+  <g class="go s3" style="--dy:-25px"><path class="move" d="M87 59.7L84 66L81 59.7"/></g>
+  <path class="move fade show s4" d="M84 72V112"/>
   <circle class="from" cx="84" cy="36" r="4"/>
-  <text x="94" y="40" class="key">Refused: ischemic time</text>
+  <text x="94" y="40" class="key show s3">Refused: ischemic time</text>
 </svg>

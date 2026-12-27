@@ -21,14 +21,14 @@
   <circle class="pos" cx="136" cy="36" r="4"/>
   <circle class="pos" cx="156" cy="42" r="4"/>
   <circle class="pos" cx="154" cy="56" r="4"/>
-  <path class="move" d="M139 84L170.96 84M164.7 81.0L170.96 84L164.7 87.0"/>
+  <path class="move draw s1" pathLength="1" d="M139 84H170.96"/>
+  <g class="go s1" style="--dx:-31.96px"><path class="move" d="M164.7 81.0L170.96 84L164.7 87.0"/><circle class="hit" cx="176.96" cy="84" r="4.5"/></g>
   <circle class="from" cx="134" cy="84" r="4"/>
-  <circle class="hit" cx="176.96" cy="84" r="4.5"/>
-  <path class="move" d="M147 116L206.8 116M200.5 113.0L206.8 116L200.5 119.0"/>
+  <path class="move draw s2" pathLength="1" d="M147 116H206.8"/>
+  <g class="go s2" style="--dx:-59.8px"><path class="move" d="M200.5 113.0L206.8 116L200.5 119.0"/><circle class="hit" cx="212.8" cy="116" r="4.5"/></g>
   <circle class="from" cx="142" cy="116" r="4"/>
-  <circle class="hit" cx="212.8" cy="116" r="4.5"/>
-  <path class="move" d="M135 146L240.4 146M234.1 143.0L240.4 146L234.1 149.0"/>
+  <path class="move draw s3" pathLength="1" d="M135 146H240.4"/>
+  <g class="go s3" style="--dx:-105.4px"><path class="move" d="M234.1 143.0L240.4 146L234.1 149.0"/><circle class="hit" cx="246.4" cy="146" r="4.5"/></g>
   <circle class="from" cx="130" cy="146" r="4"/>
-  <circle class="hit" cx="246.4" cy="146" r="4.5"/>
-  <text x="176" y="168" class="key">Recourse</text>
+  <text x="176" y="168" class="key show s1">Recourse</text>
 </svg>
