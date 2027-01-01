@@ -1,13 +1,13 @@
 :root {
   color-scheme: dark;
   --bg: #0e1011; --panel: #15181a; --ink: #e4e7e7; --muted: #a3a9ac; --line: #2c3134;
-  --accent: #b493f0; --good: #74cf5c; --soft: #241f31; --mark: #7d8386;
+  --link: #58a6ff; --accent: #a371f7; --soft: #241f31; --pink: #f778ba; --pink-soft: #301d28; --mark: #7d8386;
 }
 @media print {
   :root {
     color-scheme: light;
     --bg: #ffffff; --panel: #ffffff; --ink: #15181a; --muted: #4c5255; --line: #d5d9da;
-    --accent: #6a3fb5; --good: #2c7a1b; --soft: #f0ebf9; --mark: #7d8386;
+    --link: #0000ee; --accent: #6f42c1; --soft: #f0ebf9; --pink: #bf3989; --pink-soft: #fbeaf4; --mark: #7d8386;
   }
 }
 * { box-sizing: border-box; }
@@ -24,14 +24,15 @@ p { margin: 0 0 12px; }
 section { margin-top: 48px; }
 section > p { max-width: 70ch; }
 section > p.wide { max-width: none; }
-a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
-a:hover { color: var(--good); text-decoration-thickness: 2px; }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 
 .role { margin: 8px 0 16px; font-size: 18px; color: var(--muted); }
 nav, .links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
 
 .paper { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 32px; align-items: start; padding: 28px 0; border-bottom: 1px solid var(--line); }
+.paper.pink { --accent: var(--pink); --soft: var(--pink-soft); }
 h2 + .paper { padding-top: 8px; }
 .venue { margin: 0 0 4px; font-size: 14px; font-weight: 600; color: var(--accent); }
 .authors { margin: 6px 0 10px; font-size: 15px; color: var(--muted); }
@@ -53,12 +54,8 @@ svg .key { fill: var(--accent); font-weight: 600; }
 svg .axis { stroke: var(--mark); fill: none; }
 svg .soft { fill: var(--soft); }
 svg .bound { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
-svg .up { fill: var(--good); font-weight: 600; }
 svg .neg { fill: var(--panel); stroke: var(--mark); stroke-width: 1.5; }
-svg .pos { fill: var(--good); opacity: 0.45; }
-svg .done { fill: var(--mark); }
-svg .good { fill: var(--good); }
-svg .gain { stroke: var(--good); stroke-width: 1.75; fill: none; }
+svg :is(.pos, .done) { fill: var(--mark); }
 svg .tick { stroke: var(--panel); stroke-width: 2; fill: none; }
 svg .hit { fill: var(--accent); }
 svg .from { fill: var(--panel); stroke: var(--accent); stroke-width: 1.75; }
@@ -66,8 +63,7 @@ svg .move { stroke: var(--accent); stroke-width: 1.75; fill: none; }
 svg .wire { stroke: var(--line); fill: none; }
 svg .box { fill: var(--panel); stroke: var(--mark); }
 svg .box.on { fill: var(--soft); stroke: var(--accent); stroke-width: 1.75; }
-svg .box.yes { stroke: var(--good); stroke-width: 1.75; }
-svg :is(.label.on, .label.yes) { fill: var(--ink); }
+svg .label.on { fill: var(--ink); }
 svg .turn:not(.t1) { opacity: 0; }
 svg :is(.dot, .time, .ping) { display: none; }
 svg .time { stroke: var(--mark); opacity: 0.6; }
@@ -82,11 +78,11 @@ svg .time { stroke: var(--mark); opacity: 0.6; }
 }
 @media print { body { padding: 0; } .paper { break-inside: avoid; } }
 
-/* All figures share one 9s cycle with six beats (6%, 20.5%, 35%, 49.5%, 64%, 78.5%) and fade together at 93%. */
+/* All figures share one 10s cycle with six beats (5.4%, 18.45%, 31.5%, 44.55%, 57.6%, 70.65%), fade out at 90% and back in from 0%. */
 @media screen {
-  svg :is(.cycle, .draw, .go, .show, .turn) { animation: 9s ease-in-out infinite; }
+  svg :is(.cycle, .draw, .go, .show, .turn) { animation: 10s ease-in-out infinite; }
   svg .cycle { animation-name: cycle; }
-  svg :is(.draw, .run-a, .run-b) { stroke-dasharray: 1; }
+  svg :is(.draw, .run-a, .run-b) { stroke-dasharray: 1 1.02; }
   svg .draw.s1 { animation-name: draw-1; }
   svg .go.s1 { animation-name: go-1; }
   svg .show.s1 { animation-name: show-1; }
@@ -108,40 +104,40 @@ svg .time { stroke: var(--mark); opacity: 0.6; }
   svg .t1 { animation-name: turn-1; }
   svg .t2 { animation-name: turn-2; }
   svg .t3 { animation-name: turn-3; }
-  svg .run-a { animation: run-a 9s linear infinite; }
-  svg .run-b { animation: run-b 9s linear infinite; }
-  svg .ride-a { animation: ride-a 9s linear infinite; }
-  svg .ride-b { animation: ride-b 9s linear infinite; }
-  svg .time { display: inline; animation: sweep 9s linear infinite; }
+  svg .run-a { animation: run-a 10s linear infinite; }
+  svg .run-b { animation: run-b 10s linear infinite; }
+  svg .ride-a { animation: ride-a 10s linear infinite; }
+  svg .ride-b { animation: ride-b 10s linear infinite; }
+  svg .time { display: inline; animation: sweep 10s linear infinite; }
   svg .dot { display: inline; animation: flow 1.125s linear infinite; }
   svg .ping { display: inline; transform-box: fill-box; transform-origin: center; animation: ping 1.5s ease-out infinite; }
 }
-@keyframes draw-1 { 0%, 6% { stroke-dashoffset: 1; } 17%, 100% { stroke-dashoffset: 0; } }
-@keyframes go-1 { 0%, 6% { transform: translateX(var(--dx)); opacity: 0; } 7% { opacity: 1; } 17%, 100% { transform: none; opacity: 1; } }
-@keyframes show-1 { 0%, 6% { opacity: 0; } 9%, 100% { opacity: 1; } }
-@keyframes draw-2 { 0%, 20.5% { stroke-dashoffset: 1; } 31.5%, 100% { stroke-dashoffset: 0; } }
-@keyframes go-2 { 0%, 20.5% { transform: translateX(var(--dx)); opacity: 0; } 21.5% { opacity: 1; } 31.5%, 100% { transform: none; opacity: 1; } }
-@keyframes show-2 { 0%, 20.5% { opacity: 0; } 23.5%, 100% { opacity: 1; } }
-@keyframes draw-3 { 0%, 35% { stroke-dashoffset: 1; } 46%, 100% { stroke-dashoffset: 0; } }
-@keyframes go-3 { 0%, 35% { transform: translateX(var(--dx)); opacity: 0; } 36% { opacity: 1; } 46%, 100% { transform: none; opacity: 1; } }
-@keyframes show-3 { 0%, 35% { opacity: 0; } 38%, 100% { opacity: 1; } }
-@keyframes draw-4 { 0%, 49.5% { stroke-dashoffset: 1; } 60.5%, 100% { stroke-dashoffset: 0; } }
-@keyframes go-4 { 0%, 49.5% { transform: translateX(var(--dx)); opacity: 0; } 50.5% { opacity: 1; } 60.5%, 100% { transform: none; opacity: 1; } }
-@keyframes show-4 { 0%, 49.5% { opacity: 0; } 52.5%, 100% { opacity: 1; } }
-@keyframes draw-5 { 0%, 64% { stroke-dashoffset: 1; } 75%, 100% { stroke-dashoffset: 0; } }
-@keyframes go-5 { 0%, 64% { transform: translateX(var(--dx)); opacity: 0; } 65% { opacity: 1; } 75%, 100% { transform: none; opacity: 1; } }
-@keyframes show-5 { 0%, 64% { opacity: 0; } 67%, 100% { opacity: 1; } }
-@keyframes draw-6 { 0%, 78.5% { stroke-dashoffset: 1; } 89.5%, 100% { stroke-dashoffset: 0; } }
-@keyframes go-6 { 0%, 78.5% { transform: translateX(var(--dx)); opacity: 0; } 79.5% { opacity: 1; } 89.5%, 100% { transform: none; opacity: 1; } }
-@keyframes show-6 { 0%, 78.5% { opacity: 0; } 81.5%, 100% { opacity: 1; } }
-@keyframes turn-1 { 0%, 6% { opacity: 0; } 9%, 32% { opacity: 1; } 35%, 100% { opacity: 0; } }
-@keyframes turn-2 { 0%, 35% { opacity: 0; } 38%, 61% { opacity: 1; } 64%, 100% { opacity: 0; } }
-@keyframes turn-3 { 0%, 64% { opacity: 0; } 67%, 100% { opacity: 1; } }
-@keyframes cycle { 0%, 93% { opacity: 1; } 97%, 99.9% { opacity: 0; } 100% { opacity: 1; } }
-@keyframes run-a { 0% { stroke-dashoffset: 1; } 64%, 100% { stroke-dashoffset: 0; } }
-@keyframes run-b { 0% { stroke-dashoffset: 1; } 20.5%, 100% { stroke-dashoffset: 0; } }
-@keyframes sweep { 0% { transform: none; opacity: 0.6; } 64% { transform: translateX(212px); opacity: 0.6; } 67%, 100% { transform: translateX(212px); opacity: 0; } }
-@keyframes ride-a { 0% { transform: translate(-212px, -29.7px); } 6% { transform: translate(-192px, -27.4px); } 20.5% { transform: translate(-144px, -21.2px); } 35% { transform: translate(-96px, -14.4px); } 49.5% { transform: translate(-48px, -7.2px); } 64%, 100% { transform: none; } }
-@keyframes ride-b { 0% { transform: translate(-68px, -8.5px); } 6% { transform: translate(-48px, -6.2px); } 20.5%, 100% { transform: none; } }
+@keyframes draw-1 { 0%, 5.4% { stroke-dashoffset: 1.01; } 15.3%, 100% { stroke-dashoffset: 0; } }
+@keyframes go-1 { 0%, 5.4% { transform: translateX(var(--dx)); opacity: 0; } 6.3% { opacity: 1; } 15.3%, 100% { transform: none; opacity: 1; } }
+@keyframes show-1 { 0%, 5.4% { opacity: 0; } 8.1%, 100% { opacity: 1; } }
+@keyframes draw-2 { 0%, 18.45% { stroke-dashoffset: 1.01; } 28.35%, 100% { stroke-dashoffset: 0; } }
+@keyframes go-2 { 0%, 18.45% { transform: translateX(var(--dx)); opacity: 0; } 19.35% { opacity: 1; } 28.35%, 100% { transform: none; opacity: 1; } }
+@keyframes show-2 { 0%, 18.45% { opacity: 0; } 21.15%, 100% { opacity: 1; } }
+@keyframes draw-3 { 0%, 31.5% { stroke-dashoffset: 1.01; } 41.4%, 100% { stroke-dashoffset: 0; } }
+@keyframes go-3 { 0%, 31.5% { transform: translateX(var(--dx)); opacity: 0; } 32.4% { opacity: 1; } 41.4%, 100% { transform: none; opacity: 1; } }
+@keyframes show-3 { 0%, 31.5% { opacity: 0; } 34.2%, 100% { opacity: 1; } }
+@keyframes draw-4 { 0%, 44.55% { stroke-dashoffset: 1.01; } 54.45%, 100% { stroke-dashoffset: 0; } }
+@keyframes go-4 { 0%, 44.55% { transform: translateX(var(--dx)); opacity: 0; } 45.45% { opacity: 1; } 54.45%, 100% { transform: none; opacity: 1; } }
+@keyframes show-4 { 0%, 44.55% { opacity: 0; } 47.25%, 100% { opacity: 1; } }
+@keyframes draw-5 { 0%, 57.6% { stroke-dashoffset: 1.01; } 67.5%, 100% { stroke-dashoffset: 0; } }
+@keyframes go-5 { 0%, 57.6% { transform: translateX(var(--dx)); opacity: 0; } 58.5% { opacity: 1; } 67.5%, 100% { transform: none; opacity: 1; } }
+@keyframes show-5 { 0%, 57.6% { opacity: 0; } 60.3%, 100% { opacity: 1; } }
+@keyframes draw-6 { 0%, 70.65% { stroke-dashoffset: 1.01; } 80.55%, 100% { stroke-dashoffset: 0; } }
+@keyframes go-6 { 0%, 70.65% { transform: translateX(var(--dx)); opacity: 0; } 71.55% { opacity: 1; } 80.55%, 100% { transform: none; opacity: 1; } }
+@keyframes show-6 { 0%, 70.65% { opacity: 0; } 73.35%, 100% { opacity: 1; } }
+@keyframes turn-1 { 0%, 5.4% { opacity: 0; } 8.1%, 28.8% { opacity: 1; } 31.5%, 100% { opacity: 0; } }
+@keyframes turn-2 { 0%, 31.5% { opacity: 0; } 34.2%, 54.9% { opacity: 1; } 57.6%, 100% { opacity: 0; } }
+@keyframes turn-3 { 0%, 57.6% { opacity: 0; } 60.3%, 100% { opacity: 1; } }
+@keyframes cycle { 0% { opacity: 0; } 3%, 90% { opacity: 1; } 96%, 100% { opacity: 0; } }
+@keyframes run-a { 0% { stroke-dashoffset: 1.01; } 57.6%, 100% { stroke-dashoffset: 0; } }
+@keyframes run-b { 0% { stroke-dashoffset: 1.01; } 18.45%, 100% { stroke-dashoffset: 0; } }
+@keyframes sweep { 0% { transform: none; opacity: 0.6; } 57.6% { transform: translateX(212px); opacity: 0.6; } 60.3%, 100% { transform: translateX(212px); opacity: 0; } }
+@keyframes ride-a { 0% { transform: translate(-212px, -29.7px); } 5.4% { transform: translate(-192px, -27.4px); } 18.45% { transform: translate(-144px, -21.2px); } 31.5% { transform: translate(-96px, -14.4px); } 44.55% { transform: translate(-48px, -7.2px); } 57.6%, 100% { transform: none; } }
+@keyframes ride-b { 0% { transform: translate(-68px, -8.5px); } 5.4% { transform: translate(-48px, -6.2px); } 18.45%, 100% { transform: none; } }
 @keyframes ping { 0% { transform: none; opacity: 0.6; } 100% { transform: scale(2); opacity: 0; } }
 @keyframes flow { to { transform: translate(var(--dx), var(--dy)); } }

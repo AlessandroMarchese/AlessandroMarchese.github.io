@@ -26,17 +26,17 @@
   <circle class="pos" cx="163" cy="62" r="4"/>
   <g class="cycle">
     <path class="move draw s1" pathLength="1" d="M110 58H142.4"/>
-    <g class="go s1" style="--dx:-41.9px"><path class="move" d="M136.4 55L142.4 58L136.4 61"/><circle class="good" cx="147.9" cy="58" r="4.5"/></g>
+    <g class="go s1" style="--dx:-41.9px"><path class="move" d="M136.4 55L142.4 58L136.4 61"/><circle class="hit" cx="147.9" cy="58" r="4.5"/></g>
     <path class="move draw s2" pathLength="1" d="M132 82H169.3"/>
-    <g class="go s2" style="--dx:-46.8px"><path class="move" d="M163.3 79L169.3 82L163.3 85"/><circle class="good" cx="174.8" cy="82" r="4.5"/></g>
+    <g class="go s2" style="--dx:-46.8px"><path class="move" d="M163.3 79L169.3 82L163.3 85"/><circle class="hit" cx="174.8" cy="82" r="4.5"/></g>
     <path class="move draw s3" pathLength="1" d="M116 102H191.6"/>
-    <g class="go s3" style="--dx:-85.1px"><path class="move" d="M185.6 99L191.6 102L185.6 105"/><circle class="good" cx="197.1" cy="102" r="4.5"/></g>
+    <g class="go s3" style="--dx:-85.1px"><path class="move" d="M185.6 99L191.6 102L185.6 105"/><circle class="hit" cx="197.1" cy="102" r="4.5"/></g>
     <path class="move draw s4" pathLength="1" d="M150 122H214"/>
-    <g class="go s4" style="--dx:-73.5px"><path class="move" d="M208 119L214 122L208 125"/><circle class="good" cx="219.5" cy="122" r="4.5"/></g>
+    <g class="go s4" style="--dx:-73.5px"><path class="move" d="M208 119L214 122L208 125"/><circle class="hit" cx="219.5" cy="122" r="4.5"/></g>
     <path class="move draw s5" pathLength="1" d="M122 142H236.4"/>
-    <g class="go s5" style="--dx:-123.9px"><path class="move" d="M230.4 139L236.4 142L230.4 145"/><circle class="good" cx="241.9" cy="142" r="4.5"/></g>
+    <g class="go s5" style="--dx:-123.9px"><path class="move" d="M230.4 139L236.4 142L230.4 145"/><circle class="hit" cx="241.9" cy="142" r="4.5"/></g>
     <path class="move draw s6" pathLength="1" d="M144 162H258.8"/>
-    <g class="go s6" style="--dx:-124.3px"><path class="move" d="M252.8 159L258.8 162L252.8 165"/><circle class="good" cx="264.3" cy="162" r="4.5"/></g>
+    <g class="go s6" style="--dx:-124.3px"><path class="move" d="M252.8 159L258.8 162L252.8 165"/><circle class="hit" cx="264.3" cy="162" r="4.5"/></g>
   </g>
   <circle class="from" cx="106" cy="58" r="4"/>
   <circle class="from" cx="128" cy="82" r="4"/>
