@@ -1,26 +1,36 @@
 <svg viewBox="0 0 340 214" role="img" aria-labelledby="dynamite-t dynamite-d" xmlns="http://www.w3.org/2000/svg">
   <title id="dynamite-t">Earlier acceptance preserves organ benefit</title>
-  <desc id="dynamite-d">The benefit of an organ falls as cold ischemic time grows. A ranking based on benefit only is refused three times before acceptance. DynamITE reaches acceptance after one refusal, when more of the benefit remains.</desc>
-  <path class="soft" d="M28 24C120 34 220 52 328 66V72H28Z"/>
+  <desc id="dynamite-d">The benefit of an organ falls as cold ischemic time grows. A ranking based on benefit only is refused four times before acceptance. DynamITE reaches acceptance after one refusal, when more of the benefit remains.</desc>
+  <path class="soft" d="M28 24C120 34 220 52 328 66V76H28Z"/>
   <path class="move" d="M28 24C120 34 220 52 328 66"/>
-  <text x="328" y="40" class="key" text-anchor="end">Benefit of the organ</text>
+  <g class="cycle"><path class="time" d="M28 24V188"/></g>
+  <text x="34" y="66" class="key">Benefit of the organ</text>
   <text x="28" y="98">Ranked by benefit only</text>
-  <path class="axis run-a" pathLength="1" d="M28 116H262"/>
-  <circle class="neg" cx="52" cy="116" r="9"/>
-  <path class="axis show s1" stroke-width="1.5" d="M49 113l6 6m0 -6l-6 6"/>
-  <circle class="neg" cx="122" cy="116" r="9"/>
-  <path class="axis show s2" stroke-width="1.5" d="M119 113l6 6m0 -6l-6 6"/>
-  <circle class="neg" cx="192" cy="116" r="9"/>
-  <path class="axis show s3" stroke-width="1.5" d="M189 113l6 6m0 -6l-6 6"/>
-  <circle class="neg" cx="262" cy="116" r="9"/>
-  <g class="show s4"><circle cx="262" cy="116" r="9" class="pos"/><path d="M258 116l3 3.5l5.5 -7" fill="none" stroke="var(--bg)" stroke-width="2"/><circle class="pos" cx="262" cy="56.9" r="4.5"/></g>
   <text x="28" y="146">DynamITE</text>
-  <path class="axis run-b" pathLength="1" d="M28 164H122"/>
-  <circle class="neg" cx="52" cy="164" r="9"/>
-  <path class="axis show s1" stroke-width="1.5" d="M49 161l6 6m0 -6l-6 6"/>
-  <circle class="neg" cx="122" cy="164" r="9"/>
-  <g class="show s2"><circle cx="122" cy="164" r="9" class="hit"/><path d="M118 164l3 3.5l5.5 -7" fill="none" stroke="var(--bg)" stroke-width="2"/><circle class="hit" cx="122" cy="36.1" r="4.5"/></g>
-  <text x="138" y="168" class="key show s2">Accepted earlier</text>
   <path class="axis" d="M28 188H328M322 185L328 188L322 191"/>
   <text x="328" y="206" text-anchor="end">Cold ischemic time</text>
+  <g class="cycle">
+    <path class="axis run-a" pathLength="1" d="M28 116H240"/>
+    <path class="gain run-b" pathLength="1" d="M28 164H96"/>
+  </g>
+  <circle class="neg" cx="48" cy="116" r="9"/>
+  <circle class="neg" cx="96" cy="116" r="9"/>
+  <circle class="neg" cx="144" cy="116" r="9"/>
+  <circle class="neg" cx="192" cy="116" r="9"/>
+  <circle class="neg" cx="240" cy="116" r="9"/>
+  <circle class="neg" cx="48" cy="164" r="9"/>
+  <circle class="neg" cx="96" cy="164" r="9"/>
+  <g class="cycle">
+    <path class="axis show s1" stroke-width="1.5" d="M45 113l6 6m0 -6l-6 6"/>
+    <path class="axis show s2" stroke-width="1.5" d="M93 113l6 6m0 -6l-6 6"/>
+    <path class="axis show s3" stroke-width="1.5" d="M141 113l6 6m0 -6l-6 6"/>
+    <path class="axis show s4" stroke-width="1.5" d="M189 113l6 6m0 -6l-6 6"/>
+    <g class="show s5"><circle class="done" cx="240" cy="116" r="9"/><path class="tick" d="M236 116l3 3.5l5.5 -7"/></g>
+    <path class="axis show s1" stroke-width="1.5" d="M45 161l6 6m0 -6l-6 6"/>
+    <g class="show s2"><circle class="good ping" cx="96" cy="164" r="9"/></g>
+    <g class="show s2"><circle class="good" cx="96" cy="164" r="9"/><path class="tick" d="M92 164l3 3.5l5.5 -7"/><text x="114" y="168" class="up">Accepted earlier</text></g>
+    <g class="show s6"><path class="gain" stroke-dasharray="3 3" d="M102 32.5H240"/><path class="gain" d="M240 32.5V47.7M236 32.5H244"/><text x="250" y="41.5" class="up">Benefit kept</text></g>
+    <circle class="done ride-a" cx="240" cy="53.7" r="4.5"/>
+    <circle class="good ride-b" cx="96" cy="32.5" r="4.5"/>
+  </g>
 </svg>

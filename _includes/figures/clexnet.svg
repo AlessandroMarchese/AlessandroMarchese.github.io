@@ -4,6 +4,7 @@
   <path class="wire" d="M84 74L178 48M84 74L178 79M84 74L178 110M84 74L178 141M84 74L178 172M84 146L178 48M84 146L178 79M84 146L178 110M84 146L178 141M84 146L178 172M194 48L262 110M194 79L262 110M194 110L262 110M194 141L262 110M194 172L262 110"/>
   <rect class="box" x="12" y="61" width="72" height="26" rx="5"/><text class="label" x="48" y="78" text-anchor="middle">Patient</text>
   <rect class="box" x="12" y="133" width="72" height="26" rx="5"/><text class="label" x="48" y="150" text-anchor="middle">Organ</text>
+  <rect class="box" x="262" y="97" width="70" height="26" rx="5"/><text class="label" x="297" y="114" text-anchor="middle">Accept?</text>
   <circle class="neg" cx="186" cy="48" r="8"/>
   <circle class="neg" cx="186" cy="79" r="8"/>
   <circle class="neg" cx="186" cy="110" r="8"/>
@@ -11,26 +12,30 @@
   <circle class="neg" cx="186" cy="172" r="8"/>
   <text x="186" y="204" text-anchor="middle">Representation φ(x)</text>
   <text x="12" y="16">Refusal reason:</text>
-  <g class="turn t1">
-    <text x="100" y="16" class="key">organ quality</text>
-    <path class="move" d="M84 146L178 141M84 146L178 172M194 141L262 110M194 172L262 110"/>
-    <circle class="hit dot" cx="84" cy="146" r="3" style="--dx:94px;--dy:-5px"/><circle class="hit dot" cx="84" cy="146" r="3" style="--dx:94px;--dy:26px"/><circle class="hit dot" cx="194" cy="141" r="3" style="--dx:68px;--dy:-31px"/><circle class="hit dot" cx="194" cy="172" r="3" style="--dx:68px;--dy:-62px"/>
-    <rect class="box on" x="12" y="133" width="72" height="26" rx="5"/><text class="label on" x="48" y="150" text-anchor="middle">Organ</text>
-    <circle class="hit" cx="186" cy="141" r="8"/><circle class="hit" cx="186" cy="172" r="8"/>
+  <g class="cycle">
+    <g class="turn t1">
+      <text x="100" y="16" class="key">organ quality</text>
+      <path class="move" d="M84 146L178 141M84 146L178 172"/>
+      <circle class="hit dot" cx="84" cy="146" r="2.8" style="--dx:94px;--dy:-5px;animation-delay:-0.00s"/><circle class="hit dot" cx="84" cy="146" r="2.8" style="--dx:94px;--dy:-5px;animation-delay:-0.56s"/><circle class="hit dot" cx="84" cy="146" r="2.8" style="--dx:94px;--dy:26px;animation-delay:-0.21s"/><circle class="hit dot" cx="84" cy="146" r="2.8" style="--dx:94px;--dy:26px;animation-delay:-0.78s"/>
+      <rect class="box on" x="12" y="133" width="72" height="26" rx="5"/><text class="label on" x="48" y="150" text-anchor="middle">Organ</text>
+      <circle class="hit" cx="186" cy="141" r="8"/><circle class="hit" cx="186" cy="172" r="8"/>
+      <g class="show s2"><path class="gain" d="M194 141L262 110M194 172L262 110"/><circle class="good dot" cx="194" cy="141" r="2.8" style="--dx:68px;--dy:-31px;animation-delay:-0.00s"/><circle class="good dot" cx="194" cy="141" r="2.8" style="--dx:68px;--dy:-31px;animation-delay:-0.56s"/><circle class="good dot" cx="194" cy="172" r="2.8" style="--dx:68px;--dy:-62px;animation-delay:-0.21s"/><circle class="good dot" cx="194" cy="172" r="2.8" style="--dx:68px;--dy:-62px;animation-delay:-0.78s"/><rect class="box yes" x="262" y="97" width="70" height="26" rx="5"/><text class="label yes" x="297" y="114" text-anchor="middle">Accept?</text></g>
+    </g>
+    <g class="turn t2">
+      <text x="100" y="16" class="key">patient condition</text>
+      <path class="move" d="M84 74L178 48M84 74L178 79"/>
+      <circle class="hit dot" cx="84" cy="74" r="2.8" style="--dx:94px;--dy:-26px;animation-delay:-0.00s"/><circle class="hit dot" cx="84" cy="74" r="2.8" style="--dx:94px;--dy:-26px;animation-delay:-0.56s"/><circle class="hit dot" cx="84" cy="74" r="2.8" style="--dx:94px;--dy:5px;animation-delay:-0.21s"/><circle class="hit dot" cx="84" cy="74" r="2.8" style="--dx:94px;--dy:5px;animation-delay:-0.78s"/>
+      <rect class="box on" x="12" y="61" width="72" height="26" rx="5"/><text class="label on" x="48" y="78" text-anchor="middle">Patient</text>
+      <circle class="hit" cx="186" cy="48" r="8"/><circle class="hit" cx="186" cy="79" r="8"/>
+      <g class="show s4"><path class="gain" d="M194 48L262 110M194 79L262 110"/><circle class="good dot" cx="194" cy="48" r="2.8" style="--dx:68px;--dy:62px;animation-delay:-0.00s"/><circle class="good dot" cx="194" cy="48" r="2.8" style="--dx:68px;--dy:62px;animation-delay:-0.56s"/><circle class="good dot" cx="194" cy="79" r="2.8" style="--dx:68px;--dy:31px;animation-delay:-0.21s"/><circle class="good dot" cx="194" cy="79" r="2.8" style="--dx:68px;--dy:31px;animation-delay:-0.78s"/><rect class="box yes" x="262" y="97" width="70" height="26" rx="5"/><text class="label yes" x="297" y="114" text-anchor="middle">Accept?</text></g>
+    </g>
+    <g class="turn t3">
+      <text x="100" y="16" class="key">logistics and timing</text>
+      <path class="move" d="M84 74L178 110M84 74L178 141M84 146L178 110M84 146L178 141"/>
+      <circle class="hit dot" cx="84" cy="74" r="2.8" style="--dx:94px;--dy:36px;animation-delay:-0.00s"/><circle class="hit dot" cx="84" cy="74" r="2.8" style="--dx:94px;--dy:36px;animation-delay:-0.56s"/><circle class="hit dot" cx="84" cy="74" r="2.8" style="--dx:94px;--dy:67px;animation-delay:-0.21s"/><circle class="hit dot" cx="84" cy="74" r="2.8" style="--dx:94px;--dy:67px;animation-delay:-0.78s"/><circle class="hit dot" cx="84" cy="146" r="2.8" style="--dx:94px;--dy:-36px;animation-delay:-0.43s"/><circle class="hit dot" cx="84" cy="146" r="2.8" style="--dx:94px;--dy:-36px;animation-delay:-0.99s"/><circle class="hit dot" cx="84" cy="146" r="2.8" style="--dx:94px;--dy:-5px;animation-delay:-0.64s"/><circle class="hit dot" cx="84" cy="146" r="2.8" style="--dx:94px;--dy:-5px;animation-delay:-0.08s"/>
+      <rect class="box on" x="12" y="61" width="72" height="26" rx="5"/><text class="label on" x="48" y="78" text-anchor="middle">Patient</text><rect class="box on" x="12" y="133" width="72" height="26" rx="5"/><text class="label on" x="48" y="150" text-anchor="middle">Organ</text>
+      <circle class="hit" cx="186" cy="110" r="8"/><circle class="hit" cx="186" cy="141" r="8"/>
+      <g class="show s6"><path class="gain" d="M194 110L262 110M194 141L262 110"/><circle class="good dot" cx="194" cy="110" r="2.8" style="--dx:68px;--dy:0px;animation-delay:-0.00s"/><circle class="good dot" cx="194" cy="110" r="2.8" style="--dx:68px;--dy:0px;animation-delay:-0.56s"/><circle class="good dot" cx="194" cy="141" r="2.8" style="--dx:68px;--dy:-31px;animation-delay:-0.21s"/><circle class="good dot" cx="194" cy="141" r="2.8" style="--dx:68px;--dy:-31px;animation-delay:-0.78s"/><rect class="box yes" x="262" y="97" width="70" height="26" rx="5"/><text class="label yes" x="297" y="114" text-anchor="middle">Accept?</text></g>
+    </g>
   </g>
-  <g class="turn t2">
-    <text x="100" y="16" class="key">patient condition</text>
-    <path class="move" d="M84 74L178 48M84 74L178 79M194 48L262 110M194 79L262 110"/>
-    <circle class="hit dot" cx="84" cy="74" r="3" style="--dx:94px;--dy:-26px"/><circle class="hit dot" cx="84" cy="74" r="3" style="--dx:94px;--dy:5px"/><circle class="hit dot" cx="194" cy="48" r="3" style="--dx:68px;--dy:62px"/><circle class="hit dot" cx="194" cy="79" r="3" style="--dx:68px;--dy:31px"/>
-    <rect class="box on" x="12" y="61" width="72" height="26" rx="5"/><text class="label on" x="48" y="78" text-anchor="middle">Patient</text>
-    <circle class="hit" cx="186" cy="48" r="8"/><circle class="hit" cx="186" cy="79" r="8"/>
-  </g>
-  <g class="turn t3">
-    <text x="100" y="16" class="key">logistics and timing</text>
-    <path class="move" d="M84 74L178 110M84 74L178 141M84 146L178 110M84 146L178 141M194 110L262 110M194 141L262 110"/>
-    <circle class="hit dot" cx="84" cy="74" r="3" style="--dx:94px;--dy:36px"/><circle class="hit dot" cx="84" cy="74" r="3" style="--dx:94px;--dy:67px"/><circle class="hit dot" cx="84" cy="146" r="3" style="--dx:94px;--dy:-36px"/><circle class="hit dot" cx="84" cy="146" r="3" style="--dx:94px;--dy:-5px"/><circle class="hit dot" cx="194" cy="110" r="3" style="--dx:68px;--dy:0px"/><circle class="hit dot" cx="194" cy="141" r="3" style="--dx:68px;--dy:-31px"/>
-    <rect class="box on" x="12" y="61" width="72" height="26" rx="5"/><text class="label on" x="48" y="78" text-anchor="middle">Patient</text><rect class="box on" x="12" y="133" width="72" height="26" rx="5"/><text class="label on" x="48" y="150" text-anchor="middle">Organ</text>
-    <circle class="hit" cx="186" cy="110" r="8"/><circle class="hit" cx="186" cy="141" r="8"/>
-  </g>
-  <rect class="box" x="262" y="97" width="70" height="26" rx="5"/><text class="label" x="297" y="114" text-anchor="middle">Accept?</text>
 </svg>

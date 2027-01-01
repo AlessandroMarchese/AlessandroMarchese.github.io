@@ -1,34 +1,47 @@
 <svg viewBox="0 0 340 214" role="img" aria-labelledby="recourse-t recourse-d" xmlns="http://www.w3.org/2000/svg">
   <title id="recourse-t">Recourse reveals outcomes at unobserved doses</title>
-  <desc id="recourse-d">Patients are observed only at low doses. For negative outcomes, arrows show the dose at which the outcome would have become positive. These points lie on the outcome boundary, also at doses that were never observed.</desc>
+  <desc id="recourse-d">Individuals are observed only at low doses. For negative outcomes, arrows show the dose at which the outcome would have become positive. These points lie on the outcome boundary, also at doses that were never observed.</desc>
   <rect class="soft" x="28" y="24" width="140" height="156"/>
   <path class="axis" d="M28 24V180H328"/>
   <path class="bound" d="M109.8 24L284.5 180"/>
   <text x="34" y="16">Observed doses</text>
   <text x="328" y="16" text-anchor="end">Unobserved doses</text>
   <text x="328" y="200" text-anchor="end">Dose</text>
-  <text transform="translate(16 180) rotate(-90)">Patient</text>
+  <text transform="translate(16 180) rotate(-90)">Individual</text>
   <text x="322" y="80" text-anchor="end">Positive outcome</text>
+  <path class="move" d="M28 196H46M40.5 193L46 196L40.5 199"/><text x="53" y="200" class="key">Recourse</text>
   <circle class="neg" cx="50" cy="40" r="4"/>
-  <circle class="neg" cx="84" cy="50" r="4"/>
+  <circle class="neg" cx="84" cy="46" r="4"/>
   <circle class="neg" cx="58" cy="72" r="4"/>
   <circle class="neg" cx="44" cy="104" r="4"/>
-  <circle class="neg" cx="98" cy="92" r="4"/>
+  <circle class="neg" cx="88" cy="92" r="4"/>
   <circle class="neg" cx="66" cy="128" r="4"/>
   <circle class="neg" cx="48" cy="158" r="4"/>
-  <circle class="neg" cx="104" cy="166" r="4"/>
-  <circle class="neg" cx="92" cy="70" r="4"/>
-  <circle class="pos" cx="136" cy="36" r="4"/>
-  <circle class="pos" cx="156" cy="42" r="4"/>
-  <circle class="pos" cx="154" cy="56" r="4"/>
-  <path class="move draw s1" pathLength="1" d="M139 84H170.96"/>
-  <g class="go s1" style="--dx:-31.96px"><path class="move" d="M164.7 81.0L170.96 84L164.7 87.0"/><circle class="hit" cx="176.96" cy="84" r="4.5"/></g>
-  <circle class="from" cx="134" cy="84" r="4"/>
-  <path class="move draw s2" pathLength="1" d="M147 116H206.8"/>
-  <g class="go s2" style="--dx:-59.8px"><path class="move" d="M200.5 113.0L206.8 116L200.5 119.0"/><circle class="hit" cx="212.8" cy="116" r="4.5"/></g>
-  <circle class="from" cx="142" cy="116" r="4"/>
-  <path class="move draw s3" pathLength="1" d="M135 146H240.4"/>
-  <g class="go s3" style="--dx:-105.4px"><path class="move" d="M234.1 143.0L240.4 146L234.1 149.0"/><circle class="hit" cx="246.4" cy="146" r="4.5"/></g>
-  <circle class="from" cx="130" cy="146" r="4"/>
-  <text x="176" y="168" class="key show s1">Recourse</text>
+  <circle class="neg" cx="104" cy="168" r="4"/>
+  <circle class="neg" cx="84" cy="70" r="4"/>
+  <circle class="neg" cx="88" cy="150" r="4"/>
+  <circle class="neg" cx="76" cy="112" r="4"/>
+  <circle class="pos" cx="136" cy="34" r="4"/>
+  <circle class="pos" cx="158" cy="40" r="4"/>
+  <circle class="pos" cx="163" cy="62" r="4"/>
+  <g class="cycle">
+    <path class="move draw s1" pathLength="1" d="M110 58H142.4"/>
+    <g class="go s1" style="--dx:-41.9px"><path class="move" d="M136.4 55L142.4 58L136.4 61"/><circle class="good" cx="147.9" cy="58" r="4.5"/></g>
+    <path class="move draw s2" pathLength="1" d="M132 82H169.3"/>
+    <g class="go s2" style="--dx:-46.8px"><path class="move" d="M163.3 79L169.3 82L163.3 85"/><circle class="good" cx="174.8" cy="82" r="4.5"/></g>
+    <path class="move draw s3" pathLength="1" d="M116 102H191.6"/>
+    <g class="go s3" style="--dx:-85.1px"><path class="move" d="M185.6 99L191.6 102L185.6 105"/><circle class="good" cx="197.1" cy="102" r="4.5"/></g>
+    <path class="move draw s4" pathLength="1" d="M150 122H214"/>
+    <g class="go s4" style="--dx:-73.5px"><path class="move" d="M208 119L214 122L208 125"/><circle class="good" cx="219.5" cy="122" r="4.5"/></g>
+    <path class="move draw s5" pathLength="1" d="M122 142H236.4"/>
+    <g class="go s5" style="--dx:-123.9px"><path class="move" d="M230.4 139L236.4 142L230.4 145"/><circle class="good" cx="241.9" cy="142" r="4.5"/></g>
+    <path class="move draw s6" pathLength="1" d="M144 162H258.8"/>
+    <g class="go s6" style="--dx:-124.3px"><path class="move" d="M252.8 159L258.8 162L252.8 165"/><circle class="good" cx="264.3" cy="162" r="4.5"/></g>
+  </g>
+  <circle class="from" cx="106" cy="58" r="4"/>
+  <circle class="from" cx="128" cy="82" r="4"/>
+  <circle class="from" cx="112" cy="102" r="4"/>
+  <circle class="from" cx="146" cy="122" r="4"/>
+  <circle class="from" cx="118" cy="142" r="4"/>
+  <circle class="from" cx="140" cy="162" r="4"/>
 </svg>
